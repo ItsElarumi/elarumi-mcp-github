@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: elarumi-github-mcp-itselarumi
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run check && npm test && npm run build
+    startCommand: npm run start:http
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOWED_HOSTS
+        value: elarumi-github-mcp-itselarumi.onrender.com
+      - key: MCP_ACCESS_TOKEN
+        generateValue: true
