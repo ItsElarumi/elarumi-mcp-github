@@ -2,7 +2,7 @@ const DEFAULT_API_URL = "https://api.github.com";
 const REQUEST_TIMEOUT_MS = 15_000;
 
 export type RepoRef = { owner: string; repo: string };
-export type PageOptions = { page?: number; perPage?: number };
+export type PageOptions = { page?: number | undefined; perPage?: number | undefined };
 
 export class GitHubApiError extends Error {
   constructor(public readonly status: number, message: string) {
