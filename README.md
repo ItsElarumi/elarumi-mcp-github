@@ -61,8 +61,11 @@ A PowerShell installer is provided at [scripts/setup-windows.ps1](scripts/setup-
 Run it from PowerShell:
 
 ```powershell
+$script = "$env:TEMP\elarumi-github-setup.ps1"
+Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/ItsElarumi/elarumi-mcp-github/main/scripts/setup-windows.ps1 -OutFile $script
+notepad $script  # Review the installer before running it.
 Set-ExecutionPolicy -Scope Process Bypass
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/ItsElarumi/elarumi-mcp-github/main/scripts/setup-windows.ps1).Content))
+& $script
 ```
 
 Alternatively, download the script from the repository and run it locally. Review scripts before executing them. After it finishes, restart Claude Desktop. The setup does not store a GitHub token; public repositories can be tested without one.
