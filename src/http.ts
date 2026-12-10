@@ -24,7 +24,9 @@ const nodeHandler = toNodeHandler(handler);
 app.get("/health", (_request, response) => response.status(200).json({ status: "ok", service: "elarumi-mcp-github", access: "read-only" }));
 app.all("/mcp", (request, response) => {
   if (accessToken && !isValidBearerToken(request.header("authorization"), accessToken)) {
-    response.setHeader("WWW-Authenticate", "Bearer");
+    // Return a plain 401 rather than an OAuth-style WWW-Authenticate challenge.
+    // Claude treats that challenge as a request to start an OAuth sign-in flow,
+    // but this server uses a pre-shared bearer token configured as a request header.
     response.status(401).json({ error: "Unauthorized" });
     return;
   }
