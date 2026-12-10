@@ -48,6 +48,25 @@ Optional environment variables:
 | `PORT` | `3000` | HTTP port |
 | `ALLOWED_HOSTS` | unset | Comma-separated host allow-list for non-loopback HTTP binds |
 
+## Windows setup (Claude Desktop)
+
+A PowerShell installer is provided at [scripts/setup-windows.ps1](scripts/setup-windows.ps1). It:
+
+1. Checks for Git and Node.js 22 or later.
+2. Clones the repository to `%USERPROFILE%\source\elarumi-mcp-github` (or fast-forwards a clean existing checkout).
+3. Installs dependencies, runs the type-check and tests, and builds the connector.
+4. Backs up any existing Claude Desktop configuration before adding the `elarumi-github` MCP server entry.
+5. Preserves other existing MCP server entries and settings.
+
+Run it from PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/ItsElarumi/elarumi-mcp-github/main/scripts/setup-windows.ps1).Content))
+```
+
+Alternatively, download the script from the repository and run it locally. Review scripts before executing them. After it finishes, restart Claude Desktop. The setup does not store a GitHub token; public repositories can be tested without one.
+
 ## Run with stdio
 
 ```bash
